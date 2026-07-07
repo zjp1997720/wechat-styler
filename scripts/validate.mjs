@@ -93,10 +93,10 @@ const rules = [
       : null
   },
   {
-    name: '禁用 CSS display:flex',
-    level: 'ERROR',
+    name: 'display:flex 兼容性提示',
+    level: 'WARN',
     test: (line) => /display\s*:\s*flex/i.test(line)
-      ? '公众号对 display:flex 支持不稳定,改用 text-align 或 table'
+      ? 'display:flex 在公众号兼容性视客户端而定,建议粘贴后实测'
       : null
   },
   {

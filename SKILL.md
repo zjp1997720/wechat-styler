@@ -2,8 +2,8 @@
 name: wechat-styler
 slug: wechat-styler
 displayName: WeChat Styler
-version: 1.4.0
-description: 将 Markdown 文章转换为微信公众号可用的内联样式 HTML，默认使用 kami 纸感主题，支持 kami、magazine-ink、magazine-indigo、magazine-forest、magazine-kraft、magazine-dune、elegant、modern、minimal 多主题切换和字体、字号、强调色、背景色、输出路径等参数配置。用于公众号排版、文章 HTML 生成、替代不稳定外部排版服务，尤其适合把本 vault 内文章转成可复制到微信公众号编辑器的格式。
+version: 1.5.0
+description: 将 Markdown 文章转换为微信公众号可用的内联样式 HTML，默认使用 kami 纸感主题，支持 kami、magazine-ink、magazine-indigo、magazine-forest、elegant、modern、minimal 多主题切换和字体、字号、强调色、背景色、输出路径等参数配置。用于公众号排版、文章 HTML 生成、替代不稳定外部排版服务，尤其适合把本 vault 内文章转成可复制到微信公众号编辑器的格式。
 summary: 将 Markdown 文章转换为微信公众号可用的内联样式 HTML，支持智见 AI 品牌主题和多套杂志排版主题。
 tags: [wechat, markdown, html, publishing, design]
 license: MIT
@@ -43,8 +43,6 @@ license: MIT
 ## 可用主题
 
 ### 0. zhijian（智见AI 品牌主题）- 默认主题
-
-> **开源声明**：这是一个**示例品牌主题**，展示如何把一套品牌系统（颜色 + 字体 + 版式人格）固化进 skill。它来自作者自己的品牌设计系统。你可以直接用，也可以参考它的结构，把 `themes/zhijian.yaml` 改成你自己的品牌主题（换颜色、换字体、换 top_label）。
 
 **特点：**
 - 基于 DESIGN.md 品牌系统，暖纸感 × 顾问可信度
@@ -104,15 +102,13 @@ code_font: 'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,'TsangerJinKai
 
 ### 2. magazine 系列（电子杂志 × 电子墨水）
 
-从 `magazine-web-ppt` 迁移来的 5 套预设，保留 `ink / paper / tint` 的杂志色彩关系，同时改造成微信公众号安全 HTML：不使用 `rgba()`，所有背景色均为 solid hex。
+从 `magazine-web-ppt` 迁移来的预设，保留 `ink / paper / tint` 的杂志色彩关系，同时改造成微信公众号安全 HTML：不使用 `rgba()`，所有背景色均为 solid hex。
 
 | 主题 | 命令 | 变体 | 字体 / 版式人格 |
 |------|------|------|------------------|
 | 墨水经典 | `--theme magazine-ink` | `ink-classic` | 无衬线正文 + 衬线标题，细 rule、dash list、pull quote，通用杂志内页 |
 | 靛蓝瓷 | `--theme magazine-indigo` | `indigo-research` | Inter/SF Pro 正文 + Source Serif 标题，左侧研究栏、note quote、技术代码块 |
 | 森林墨 | `--theme magazine-forest` | `forest-fieldnote` | 楷体/宋体正文 + 非虚构标题，居中标题、field note 引用、自然图片说明 |
-| 牛皮纸 | `--theme magazine-kraft` | `kraft-archive` | 宋体正文 + archive 标题盒，档案式引用、罗马数字有序列表、旧纸代码框 |
-| 沙丘 | `--theme magazine-dune` | `dune-gallery` | Avenir 正文 + Didot/Bodoni 标题，右对齐画廊标题、gallery quote、极简图片说明 |
 
 **共同特点：**
 - 每个主题都有独立字体栈、字号、行距、段距、标题结构、列表 marker、引用块、代码块和图片说明。
@@ -197,7 +193,7 @@ code_font: 'JetBrains Mono',monospace
 |--------|----------|----------|
 | `zhijian-warm-paper` | `zhijian` | 品牌讲义：暖陶竖线标题、墨蓝三级标题、Human Accent 引用、暖黑代码块 |
 | `kami-document` | `kami` | 纸感文档：正式、克制、标题左侧 ink-blue 竖线 |
-| `magazine-editorial` | `magazine-ink` / `magazine-indigo` / `magazine-forest` / `magazine-kraft` / `magazine-dune` | 电子杂志家族：通过 `magazine_variant` 分别呈现 classic / research / fieldnote / archive / gallery 五种版式 |
+| `magazine-editorial` | `magazine-ink` / `magazine-indigo` / `magazine-forest` | 电子杂志家族：通过 `magazine_variant` 分别呈现 classic / research / fieldnote 三种版式 |
 | `elegant-essay` | `elegant` | 复古长文：居中标题、舒展行距、摘录式引用 |
 | `modern-technical` | `modern` | 现代教程：无衬线层级、提示卡片、技术代码块 |
 | `minimal-notes` | `minimal` | 极简笔记：低装饰、大留白、细线引用 |
@@ -215,6 +211,7 @@ code_font: 'JetBrains Mono',monospace
 | `--background-color` | 背景色，必须使用 solid hex | `#F5F4ED` |
 | `--max-width` | 内容最大宽度（px） | `640` |
 | `--output` | 输出文件路径 | 自动生成 |
+| `--components` | 启用组件拓展层（6 个结构化组件） | `false`（默认纯净模式） |
 
 ## 输出规则
 
@@ -260,7 +257,7 @@ node scripts/generate-preview.mjs
 node scripts/generate-preview.mjs path/to/your-article.md
 
 # 只预览指定主题（逗号分隔，无空格）
-node scripts/generate-preview.mjs article.md --themes magazine-ink,magazine-indigo,magazine-forest,magazine-kraft,magazine-dune
+node scripts/generate-preview.mjs article.md --themes magazine-ink,magazine-indigo,magazine-forest
 
 # 自定义输出路径
 node scripts/generate-preview.mjs article.md --themes kami,elegant --output /path/to/my-preview.html
@@ -340,6 +337,82 @@ convert 采用**软门**策略：发现 ERROR 时文件照常生成（用户能�
 
 只支持独占一行的 `【插入:xxx】`（全角方括号）；行内不会触发，避免误伤正文。
 
+## 组件拓展层（可选）
+
+需要结构化呈现「对比关系」「操作流程」「关键金句」「提示旁注」时，加 `--components` 参数启用 6 个结构化组件。**默认不启用**——90% 的场景用纯净排版就够，组件拓展层是按需付费的可选能力。
+
+### 两种模式
+
+```bash
+# 默认模式（纯净）：组件语法会被优雅降级成普通 markdown 元素，不暴露
+node scripts/convert.mjs article.md --theme zhijian
+
+# 组件模式：6 个组件语法被识别并升级成结构化 HTML
+node scripts/convert.mjs article.md --theme zhijian --components
+```
+
+默认模式下，所有组件语法（`:::flow`、`> [!NOTE]`、`1. [step]` 等）会 fallback 成普通有序列表、无序列表或引用块，不会出现乱码或暴露标记。用户不需要学任何组件语法，skill 行为跟纯 markdown 转换器一模一样。
+
+### 6 个组件
+
+| 组件 | 语法 | 视觉形态 | 适用场景 |
+|------|------|----------|----------|
+| 金句块 | `> **核心观点**` | 居中 + 楷体大字 + 上下留白 | 文章核心论点、关键金句 |
+| 提示块 | `> [!NOTE] 内容` | 结构色（墨蓝）前缀 + 同行正文 | 补充说明、技术旁注 |
+| 警告块 | `> [!WARNING] 内容` | 强调色（暖陶）前缀 + 同行正文 | 注意事项、踩坑提醒 |
+| 步骤序号 | `1. [step] 动作` | 加粗数字 01/02/03 + 正文 | 操作流程、动作清单 |
+| 流程卡片 | `:::flow` 围栏 | section + flex 横排 + 箭头 | 输入→处理→输出、阶段流程 |
+| 对比卡片 | `:::compare` 围栏 | section + flex 多栏 | 方案 A vs B vs C |
+| 时间线 | `:::timeline` 围栏 | 竖向圆点 + 竖线 | 演进历程、项目复盘 |
+
+### 组件语法示例
+
+```markdown
+## 金句块
+
+> **员工效率不等于组织效能。**
+
+## 提示与警告
+
+> [!NOTE] 沉淀成 Skill 而不是文档，Skill 自带执行力。
+
+> [!WARNING] 这三步的顺序不能颠倒。
+
+## 步骤序号
+
+1. [step] 先对齐 90 天能看见结果的小目标。
+2. [step] 选一个高频高价值的场景切入。
+3. [step] 把跑通的过程沉淀成 Skill。
+
+## 流程卡片
+
+:::flow
+对齐目标 → 选场景试点 → 沉淀成 Skill
+:::
+
+## 对比卡片（**包裹** 表示高亮项）
+
+:::compare
+**克制派 · 推荐** | wechat-styler | 沉淀在 Skill
+组件派 | gzh-design | 沉淀在组件库
+手工派 | 秀米 | 沉淀在 PPT
+:::
+
+## 时间线
+
+:::timeline
+2026 · 03 | v1.0 初版 | 3 套基础主题
+2026 · 07 | v1.5 组件拓展层 | 6 个结构化组件
+:::
+```
+
+### 设计原则
+
+- **克制优于装饰**：组件不用色块，只靠排印手段（字号、字体、留白、细线）+ section/flex 布局建立层次
+- **颜色从主题取**：所有组件的颜色/字体从当前主题的 yaml 配置取，各主题自动适配，不写死任何颜色
+- **不用 table**：公众号编辑器对 `<table>` 会强制灰边框，组件全部用 `section + display:flex`（实测兼容）
+- **默认沉默**：不传 `--components` 时，组件语法优雅降级成普通 markdown，不增加任何认知负担
+
 ## 示例
 
 **输入 Markdown：**
@@ -365,7 +438,7 @@ summary: 文章摘要
 
 ## 技术实现
 
-**核心脚本：** `scripts/convert.mjs`（转换）+ `scripts/validate.mjs`（公众号兼容性校验）
+**核心脚本：** `scripts/convert.mjs`（转换）+ `scripts/validate.mjs`（公众号兼容性校验）+ `scripts/components.mjs`（组件拓展层，可选）
 
 **依赖：**
 - Node.js 18+
@@ -379,15 +452,14 @@ wechat-styler/
 ├── scripts/
 │   ├── convert.mjs          # Markdown → 公众号 HTML（软门调用 validate）
 │   ├── validate.mjs         # 公众号兼容性校验（独立可运行 / 被 convert 引用）
+│   ├── components.mjs       # 组件拓展层（6 个结构化组件，--components 启用）
 │   └── generate-preview.mjs # 主题预览页生成器
 ├── themes/
 │   ├── elegant.yaml
 │   ├── kami.yaml
-│   ├── magazine-dune.yaml
 │   ├── magazine-forest.yaml
 │   ├── magazine-indigo.yaml
 │   ├── magazine-ink.yaml
-│   ├── magazine-kraft.yaml
 │   ├── modern.yaml
 │   ├── minimal.yaml
 │   └── zhijian.yaml
@@ -398,5 +470,5 @@ wechat-styler/
 ---
 
 **最后更新：** 2026-07-07
-**版本：** 1.4.0
+**版本：** 1.5.0
 **作者：** 大鹏

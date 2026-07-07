@@ -14,6 +14,7 @@ import { marked } from 'marked';
 import yaml from 'js-yaml';
 import { glob } from 'glob';
 import { validateHtml, formatReport } from './validate.mjs';
+import { applyComponentsPreMarkdown, applyComponentsPostMarkdown, applyPureFallback } from './components.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,7 +31,8 @@ function parseArgs() {
     accentColor: null,
     backgroundColor: null,
     maxWidth: null,
-    output: null
+    output: null,
+    components: false
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -42,6 +44,19 @@ function parseArgs() {
     }
 
     const key = arg.slice(2);
+
+    // --components 是布尔参数,不消费下一个 token(除非显式跟 false/0/no)
+    if (key === 'components') {
+      const next = args[i + 1];
+      if (next && !next.startsWith('--')) {
+        i++;
+        options.components = !/^(0|false|no)$/i.test(next);
+      } else {
+        options.components = true;
+      }
+      continue;
+    }
+
     const value = args[++i];
 
     switch (key) {
@@ -296,6 +311,22 @@ function imageStyle(radius) {
 }
 
 /**
+ * 任务列表 checkbox 处理:marked 把 - [x] / - [ ] 渲染成
+ * <input checked disabled type="checkbox"> 前缀。<input> 在公众号被剥离,
+ * 这里替换成可视化字符 ✓ / ☐,保留语义不破版。
+ */
+function processTaskListItem(text, theme) {
+  return text.replace(
+    /^<input\s+([^>]*?)type="checkbox"\s*([^>]*?)>\s*/,
+    (match, before, after) => {
+      const isChecked = /checked/i.test(before) || /checked/i.test(after);
+      const color = isChecked ? theme.accent_color : theme.tertiary_color;
+      return `<span style="font-family:${theme.ui_font};color:${color};margin-right:4px;">${isChecked ? '✓' : '☐'}</span> `;
+    }
+  );
+}
+
+/**
  * 构建占位符板块:把 Markdown 里的「【插入:xxx】」转成居中虚线灰框。
  * 用于「图床没准备好但想先看排版」的工作流。克制中性灰,不抢正文视觉。
  */
@@ -426,7 +457,7 @@ function createBaseRenderer(theme) {
   };
 
   renderer.listitem = (text) => {
-    return `<li style="font-family:${theme.font_family_cn};font-size:${scale.body}px;color:${theme.text_color};line-height:${rhythm.body_line_height};text-align:justify;margin:0 0 ${rhythm.list_item_margin}px;word-break:break-word;background-color:${theme.background_color};">${bgSpan(theme, text)}</li>\n`;
+    return `<li style="font-family:${theme.font_family_cn};font-size:${scale.body}px;color:${theme.text_color};line-height:${rhythm.body_line_height};text-align:justify;margin:0 0 ${rhythm.list_item_margin}px;word-break:break-word;background-color:${theme.background_color};">${bgSpan(theme, processTaskListItem(text, theme))}</li>\n`;
   };
 
   renderer.link = (href, title, text) => {
@@ -646,7 +677,7 @@ function createMagazineEditorialRenderer(theme) {
           ? `padding:${rhythm.list_item_margin}px 10px;`
           : `padding:${rhythm.list_item_margin}px 0 0;`;
     const itemBg = variant === 'kraft-archive' ? theme.surface_color : theme.background_color;
-    return `<li style="font-family:${theme.font_family_cn};font-size:${scale.body}px;color:${theme.text_color};line-height:${rhythm.body_line_height};text-align:justify;margin:0 0 ${rhythm.list_item_margin}px;${borderStyle}word-break:break-word;background-color:${itemBg};">__WECHAT_LIST_MARKER__${bgSpan(theme, text, itemBg)}</li>\n`;
+    return `<li style="font-family:${theme.font_family_cn};font-size:${scale.body}px;color:${theme.text_color};line-height:${rhythm.body_line_height};text-align:justify;margin:0 0 ${rhythm.list_item_margin}px;${borderStyle}word-break:break-word;background-color:${itemBg};">__WECHAT_LIST_MARKER__${bgSpan(theme, processTaskListItem(text, theme), itemBg)}</li>\n`;
   };
 
   renderer.image = (href, title, text) => {
@@ -751,7 +782,7 @@ function createModernTechnicalRenderer(theme) {
   };
 
   renderer.listitem = (text) => {
-    return `<li style="font-family:${theme.font_family_cn};font-size:${scale.body}px;color:${theme.text_color};line-height:${rhythm.body_line_height};text-align:justify;margin:0 0 ${rhythm.list_item_margin}px;padding:0 0 ${rhythm.list_item_margin}px;word-break:break-word;background-color:${theme.background_color};">${bgSpan(theme, text)}</li>\n`;
+    return `<li style="font-family:${theme.font_family_cn};font-size:${scale.body}px;color:${theme.text_color};line-height:${rhythm.body_line_height};text-align:justify;margin:0 0 ${rhythm.list_item_margin}px;padding:0 0 ${rhythm.list_item_margin}px;word-break:break-word;background-color:${theme.background_color};">${bgSpan(theme, processTaskListItem(text, theme))}</li>\n`;
   };
 
   return renderer;
@@ -792,7 +823,7 @@ function createMinimalNotesRenderer(theme) {
   };
 
   renderer.listitem = (text) => {
-    return `<li style="font-family:${theme.font_family_cn};font-size:${scale.body}px;color:${theme.text_color};line-height:${rhythm.body_line_height};text-align:justify;margin:0 0 ${rhythm.list_item_margin}px;padding-left:12px;border-left:1px solid ${theme.divider_color};word-break:break-word;background-color:${theme.background_color};">${bgSpan(theme, text)}</li>\n`;
+    return `<li style="font-family:${theme.font_family_cn};font-size:${scale.body}px;color:${theme.text_color};line-height:${rhythm.body_line_height};text-align:justify;margin:0 0 ${rhythm.list_item_margin}px;padding-left:12px;border-left:1px solid ${theme.divider_color};word-break:break-word;background-color:${theme.background_color};">${bgSpan(theme, processTaskListItem(text, theme))}</li>\n`;
   };
 
   return renderer;
@@ -851,7 +882,7 @@ function createZhijianWarmPaperRenderer(theme) {
   };
 
   renderer.listitem = (text) => {
-    return `<li style="font-family:${theme.font_family_cn};font-size:${scale.body}px;color:${theme.text_color};line-height:${rhythm.body_line_height};text-align:justify;margin:0 0 ${rhythm.list_item_margin}px;word-break:break-word;background-color:${theme.background_color};">${bgSpan(theme, text)}</li>\n`;
+    return `<li style="font-family:${theme.font_family_cn};font-size:${scale.body}px;color:${theme.text_color};line-height:${rhythm.body_line_height};text-align:justify;margin:0 0 ${rhythm.list_item_margin}px;word-break:break-word;background-color:${theme.background_color};">${bgSpan(theme, processTaskListItem(text, theme))}</li>\n`;
   };
 
   renderer.image = (href, title, text) => {
@@ -891,17 +922,26 @@ function configureRenderer(theme) {
 }
 
 // Generate HTML
-function generateHTML(markdown, theme, frontmatter) {
+function generateHTML(markdown, theme, frontmatter, options = {}) {
   marked.setOptions({
     renderer: configureRenderer(theme),
     breaks: true,
     gfm: true
   });
 
-  // 占位符:pre-markdown 把独占一行的【插入:xxx】换成 HTML block(避免被 marked 包进 <p>),
-  // post-markdown 再把 block 换成完整 placeholder section
-  const preprocessedMarkdown = applyPlaceholdersPreMarkdown(markdown);
-  const content = applyPlaceholdersPostMarkdown(marked.parse(preprocessedMarkdown), theme);
+  // 预处理链:占位符 → 组件(可选)→ marked → 组件 post(可选)→ 占位符 post
+  // 组件拓展层默认关闭;启用时升级组件语法为 HTML block,关闭时 fallback 成普通 markdown
+  let preprocessedMarkdown = applyPlaceholdersPreMarkdown(markdown);
+  if (options.components) {
+    preprocessedMarkdown = applyComponentsPreMarkdown(preprocessedMarkdown, theme);
+  } else {
+    preprocessedMarkdown = applyPureFallback(preprocessedMarkdown);
+  }
+  let content = marked.parse(preprocessedMarkdown);
+  if (options.components) {
+    content = applyComponentsPostMarkdown(content, theme);
+  }
+  content = applyPlaceholdersPostMarkdown(content, theme);
 
   // Split content by h2 headings to create sections
   const sections = content.split(/(?=<h2)/);
@@ -963,7 +1003,7 @@ function convertFile(inputPath, theme, options) {
   const { frontmatter, markdown } = parseMarkdown(content);
 
   // Generate HTML
-  const html = generateHTML(markdown, theme, frontmatter);
+  const html = generateHTML(markdown, theme, frontmatter, options);
 
   // Determine output path
   const outputPath = options.output || inputPath.replace(/\.md$/, '_wechat.html');

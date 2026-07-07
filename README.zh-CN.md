@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-把 Markdown 一键排成可直接粘进公众号编辑器的内联 HTML。10 套有版式人格的主题,确定性兼容校验,零外部 CSS。
+把 Markdown 一键排成可直接粘进公众号编辑器的内联 HTML。8 套有版式人格的主题,确定性兼容校验,可选组件拓展层,零外部 CSS。
 
 ## Agent 安装
 
@@ -20,7 +20,8 @@ npx skills add zjp1997720/wechat-styler -g -a codex --skill wechat-styler -y
 ## 它解决什么问题
 
 - **一次转好,粘贴不丢格式。** 所有样式内联,背景色全部 solid hex,从浏览器复制直接粘进公众号编辑器——颜色、对齐、引用块都不丢。
-- **10 套主题有真正的版式人格。** 不是换色卡。`magazine-ink` 是经典杂志内页,`magazine-kraft` 是档案盒 + 罗马数字列表,`magazine-dune` 是右对齐画廊。每套主题有自己的标题结构、引用样式、列表 marker、代码块。
+- **8 套主题有真正的版式人格。** 不是换色卡。`magazine-ink` 是经典杂志内页,`magazine-indigo` 是研究栏 + 全大写标题,`magazine-forest` 是田野笔记 + 居中楷体标题。每套主题有自己的标题结构、引用样式、列表 marker、代码块。
+- **可选组件拓展层(`--components`)。** 6 个结构化组件(金句块、提示块、警告块、步骤序号、流程卡片、对比卡片、时间线),用于可视化对比、流程和要点。默认关闭——90% 的场景用纯净排版;需要结构化呈现时显式启用。全部用 section + flex,不用 table(公众号编辑器会给 table 加灰边)。
 - **兼容性是脚本硬门,不靠模型自觉。** `validate.mjs` 扫描产物,检查公众号会剥离的所有东西(`<style>`、`class`、`rgba()`、`position:fixed`、`@media`……),带行号打印报告。convert 自动跑,也能独立跑给 CI 用。
 - **占位符机制。** 图床没准备好?Markdown 里写 `【插入:文章开头截图】`,渲染成虚线占位框。图来了换成 `![alt](url)` 就行。
 
@@ -28,8 +29,9 @@ npx skills add zjp1997720/wechat-styler -g -a codex --skill wechat-styler -y
 
 三个组件,各管一件事:
 
-1. **`scripts/convert.mjs`** — 用 `marked` 解析 Markdown,按主题对应的 renderer(6 个 preset 支撑 10 套主题)渲染,输出全内联 HTML。
-2. **`scripts/validate.mjs`** — 按 18 条公众号兼容规则扫产物(5 类 ERROR + 3 类 WARN)。convert 内软门调用,也能独立运行返回 exit code。
+1. **`scripts/convert.mjs`** — 用 `marked` 解析 Markdown,按主题对应的 renderer(6 个 preset 支撑 8 套主题)渲染,输出全内联 HTML。
+2. **`scripts/components.mjs`** — 可选组件拓展层(6 个结构化组件,`--components` 启用)。
+3. **`scripts/validate.mjs`** — 按公众号兼容规则扫产物(5 类 ERROR + 3 类 WARN)。convert 内软门调用,也能独立运行返回 exit code。
 3. **`themes/*.yaml`** — 一个主题一个文件。颜色、字体、字号、间距、版式风格都在里面。加主题 = 丢一个 yaml 进去,不用改代码。
 
 **一个关键设计选择:主题是 YAML 参数,不是重组件库。** 这样 skill 保持轻、跨模型稳定、好扩展。当主题需要结构差异时(比如 5 套 magazine 变体),renderer 通过 `magazine_variant` 走不同分支——同一个脚本,不同版式人格。
@@ -72,8 +74,6 @@ $wechat-styler 然后运行: node scripts/validate.mjs path/to/output.html
     ├── magazine-ink.yaml    # 杂志经典
     ├── magazine-indigo.yaml # 研究栏
     ├── magazine-forest.yaml # 田野笔记
-    ├── magazine-kraft.yaml  # 档案盒
-    ├── magazine-dune.yaml   # 右对齐画廊
     ├── elegant.yaml         # 复古随笔
     ├── modern.yaml          # 现代教程
     └── minimal.yaml         # 极简笔记

@@ -30,14 +30,13 @@ const __dirname = path.dirname(__filename);
 const SKILL_ROOT = path.resolve(__dirname, '..');
 
 const THEMES = [
+  'zhijian',
   'kami',
   'elegant',
   'minimal',
   'magazine-ink',
   'magazine-indigo',
   'magazine-forest',
-  'magazine-kraft',
-  'magazine-dune',
   'modern'
 ];
 
