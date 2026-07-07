@@ -189,10 +189,17 @@ export function validateHtml(html) {
   const lines = html.split('\n');
   let inHead = false;
 
-  lines.forEach((line, idx) => {
+  lines.forEach((rawLine, idx) => {
     // 追踪 head 区域(body 内的 meta 才报错)
-    if (/<head[\s>]/i.test(line)) inHead = true;
-    if (/<\/head>/i.test(line)) inHead = false;
+    if (/<head[\s>]/i.test(rawLine)) inHead = true;
+    if (/<\/head>/i.test(rawLine)) inHead = false;
+
+    // 内容剥离:把 <code>...</code> 和 <pre>...</pre> 内的文本替换成占位符。
+    // 这样规则不会扫到「文章正文里讨论的禁用项」(比如文章在讲 rgba() 为什么禁用)。
+    // inline code 是展示用,不是执行用,不应该触发语法校验。
+    const line = rawLine
+      .replace(/<code[^>]*>[\s\S]*?<\/code>/gi, '<code></code>')
+      .replace(/<pre[^>]*>[\s\S]*?<\/pre>/gi, '<pre></pre>');
 
     const ctx = { inHead };
     const lineNum = idx + 1;
