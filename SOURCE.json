@@ -1,13 +1,14 @@
 {
   "canonical_repository": "zjp1997720/zhijian-skills",
-  "export_digest": "80da0e794ffbe52d6ed1910c7dd5bbd85f1ecaeb18f34dd6530fe928f8f6a1b7",
+  "export_digest": "267013bbbbdf47fee004b53c8c90025546e32a553812138fe4d8c02b4e640cb5",
   "files": {
     ".github/workflows/redirect-contributions.yml": "07df186b56b8ad5f799ea585601d1fbec345f5cb7b3626b0755a99c2fb802502",
-    "CHANGELOG.md": "6228c22251bfae5022fbad6301d1ba6c96ed09ed83b8afbae64318725a0dfa41",
+    "CHANGELOG.md": "97de4a8dc9a649af97859ef8eb86521e7202c95c42cd2ed59eec86d5188d9b8a",
     "CONTRIBUTING.md": "1419405f16cb6eba0f34af1642087cf75dd8b09903e25d3a414ca8634fc9308e",
     "LICENSE": "4c132f6df8bf3720921492fb26412abc98bf51eec6acbe89dbf95c8b09b8d340",
-    "README.md": "132de99d5392c912775c71a0a138039992fbc58be8ebf0b11749ebf915b8316c",
-    "README.zh-CN.md": "3e7c9d86182a108afd4c56590f055dfa94c934dac17b42755f6d4c1a7a5169d6",
+    "README.md": "4f5ebec2f7a555a731a79106eb143aaa0b610ca942e0c6f7804a2f5d07319fad",
+    "README.zh-CN.md": "c257305f752a8deb2ac60954399e4493e9617858bd316b7ffbe735eed3828950",
+    "assets/readme/hero.svg": "91b6ee28c220351a3e24578c11cff4f641189fa4e9a7d2e35d3d8e749ae3875e",
     "skills/wechat-styler/LICENSE": "dffd4a3eb16f00023ae7953882aa57d0b41af22e4c36525feaeb1fe765724e74",
     "skills/wechat-styler/SKILL.md": "91565e3416e6922f264b14256a430881634a3206cde4de6d96b929bd055f8d3f",
     "skills/wechat-styler/agents/openai.yaml": "593798f2dce3a930384ae465daef05561d11bd4909c5ae54cdf87bcc87e95831",
@@ -44,6 +45,6 @@
   "payload_digest": "611ec8fa5b61b79a9e2ccf77d485642139bb27ee3c06cd60d249e3fd7874257e",
   "schema_version": "1.0.0",
   "skill": "wechat-styler",
-  "source_commit": "d2a24edbf61c3cc4b04f68fc48c402ffecdb7af1",
-  "version": "1.0.1"
+  "source_commit": "30423a79ac7890bca3a9cc8592c241e3a9d91e69",
+  "version": "1.0.2"
 }
