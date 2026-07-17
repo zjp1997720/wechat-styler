@@ -1,10 +1,10 @@
 {
   "canonical_repository": "zjp1997720/zhijian-skills",
-  "export_digest": "7640c72ff24325a3f7d517ac3050ccb22b950c9ebef4d622ac834e58630d59a6",
+  "export_digest": "80da0e794ffbe52d6ed1910c7dd5bbd85f1ecaeb18f34dd6530fe928f8f6a1b7",
   "files": {
     ".github/workflows/redirect-contributions.yml": "07df186b56b8ad5f799ea585601d1fbec345f5cb7b3626b0755a99c2fb802502",
-    "CHANGELOG.md": "56af825dc68101f4292ed85b26ed011e41e8107e64e2f12ea46b2bdb0b5e2e0d",
-    "CONTRIBUTING.md": "c2e5f5ea8a62d4958cab579d670ff4a2614768ec4edfbbd04ef347bf71bdc402",
+    "CHANGELOG.md": "6228c22251bfae5022fbad6301d1ba6c96ed09ed83b8afbae64318725a0dfa41",
+    "CONTRIBUTING.md": "1419405f16cb6eba0f34af1642087cf75dd8b09903e25d3a414ca8634fc9308e",
     "LICENSE": "4c132f6df8bf3720921492fb26412abc98bf51eec6acbe89dbf95c8b09b8d340",
     "README.md": "132de99d5392c912775c71a0a138039992fbc58be8ebf0b11749ebf915b8316c",
     "README.zh-CN.md": "3e7c9d86182a108afd4c56590f055dfa94c934dac17b42755f6d4c1a7a5169d6",
@@ -19,7 +19,7 @@
     "skills/wechat-styler/references/theme-guide.md": "fb4ba5999010021f9702ad2d2fa949f96448047b413063c7184726d838712ce2",
     "skills/wechat-styler/references/wechat-compatibility.md": "d6f05c4903931083cc57edb29686b6e5743daa31cbe470be281a016b0a3f1ea4",
     "skills/wechat-styler/scripts/components.mjs": "744bfb16a7ac784d01647de016d42d83f184bfb3ebdcc02261245ce626fef92c",
-    "skills/wechat-styler/scripts/convert.mjs": "3c44780c7bc49d0c16d8288ac4a8ab2ff4653ecd05b4614a8d9f0ed86f815622",
+    "skills/wechat-styler/scripts/convert.mjs": "df7fd6a18fe1b069720f1fc42681b7de9c1645f897f6bbee39bb897bd2683a98",
     "skills/wechat-styler/scripts/generate-cover-animation.mjs": "40594e546f0425e1a52ed9f097b504ec6e3a9e11315d1688b8f17558fef769db",
     "skills/wechat-styler/scripts/generate-preview.mjs": "164f0ab70a53898b4a599f5319045ebcf242ec46ffe71b3c2616bf70f853eb15",
     "skills/wechat-styler/scripts/inject-to-wechat.mjs": "45ce018810a99b5b68f9ef185fe46f649f510beb0259bae4b1ebe1962f5ba560",
@@ -28,7 +28,7 @@
     "skills/wechat-styler/scripts/wechat-opencli.mjs": "8552b39e24dd9e989a1677c51084998b982f3313491fc5fd0041232dfd350c01",
     "skills/wechat-styler/scripts/wechat-publish-core.mjs": "c856804dd6a713779e321a03324426d1d0dbbb1679de509f435bfa974af98f4a",
     "skills/wechat-styler/tests/inject-cli.test.mjs": "501a79315be420819f1aee0414dc65c7da76ad1f909e8645b5e744ff5929c61f",
-    "skills/wechat-styler/tests/output-contract.test.mjs": "6a2ca3ff2068448f2a33a66d8169dea82abd636fd667238c67a86925103dd6d1",
+    "skills/wechat-styler/tests/output-contract.test.mjs": "ea4b5e3e646b081e799999eb0880fc51b7455f72263c54e3b3662675f1d00140",
     "skills/wechat-styler/tests/wechat-image-pipeline.test.mjs": "d1679e062c8be2e9242327dfa34f2b189a2ed1450272f802c37350fb0d50072b",
     "skills/wechat-styler/tests/wechat-publish-core.test.mjs": "d5baae5bf1fa348696d64af1958b2e68fbc9823e47ee0ca672698f2fe820762c",
     "skills/wechat-styler/themes/elegant.yaml": "edf318fe0b59dc66c8cda5bbac658cab6468d6227034ebe099107596153a9c3b",
@@ -41,9 +41,9 @@
     "skills/wechat-styler/themes/zhijian.yaml": "0a856b52e22f48a040b36c964efe13ffa9aaefb7e4343b6302a1a2a9b8ade026"
   },
   "generated": true,
-  "payload_digest": "ccbe6a99467fb747617a64b5682179206e08001bd90e960183ffa3668af35717",
+  "payload_digest": "611ec8fa5b61b79a9e2ccf77d485642139bb27ee3c06cd60d249e3fd7874257e",
   "schema_version": "1.0.0",
   "skill": "wechat-styler",
-  "source_commit": "e69c5daca7563c75fe5a44a6bf3445163f03b116",
-  "version": "1.0.0"
+  "source_commit": "d2a24edbf61c3cc4b04f68fc48c402ffecdb7af1",
+  "version": "1.0.1"
 }
